@@ -47,5 +47,5 @@ if changed .github/ci/expose-dnx.sh .github/ci/prepare.sh .github/ci/tests/expos
   bash .github/ci/tests/expose-dnx.test.sh
   bash .github/ci/tests/prepare.test.sh
 else
-  echo -e "${GREEN}✅ No expose-dnx.sh changes to test.${RESET}"
+  echo -e "${GREEN}✅ No expose-dnx.sh or prepare.sh changes to test.${RESET}"
 fi
