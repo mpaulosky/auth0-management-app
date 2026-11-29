@@ -106,6 +106,8 @@ How Releases are cut: see [Releases and blog posts](#releases-and-blog-posts).
    - Node.js and pnpm (`corepack enable`), used by the Tailwind CSS build, the git hooks and the lint tools. The repo refuses `npm install`.
    - [yamllint](https://yamllint.readthedocs.io/), which the pre-push hook runs on changed YAML files.
    - git 2.38 or later, which the local review's check needs.
+   - The [Aspire CLI](https://aspire.dev/get-started/install-cli/), or the .NET SDK's folder (which holds `dnx`) on `PATH`:
+     building the AppHost needs the CLI's bundle (the dashboard and DCP), and sets it up with `dnx aspire.cli` when there's no `aspire`.
    - [Claude Code](https://claude.com/claude-code), which runs the local review (`/pre-push-review`) the pre-push hook
      requires before every push.
 
@@ -136,7 +138,9 @@ How Releases are cut: see [Releases and blog posts](#releases-and-blog-posts).
 
    `aspire run` needs the [Aspire CLI](https://aspire.dev/get-started/install-cli/) and uses the AppHost's `https`
    profile, which serves both the dashboard and `WebApp` over HTTPS (`https://localhost:7161`). The `http` profile needs
-   no developer certificate.
+   no developer certificate. Building the AppHost needs the CLI's bundle (the dashboard and DCP) too: `dotnet build` and
+   `dotnet run` use the `aspire` on your `PATH`, or set up the matching one with `dnx aspire.cli` when `dnx` (in the .NET
+   SDK's folder) is on `PATH`.
 
    The `https` profile needs a trusted developer certificate. Trust it once with `dotnet dev-certs https --trust`. On
    Linux, .NET also reads the trusted copy only when `$HOME/.aspnet/dev-certs/trust` is in `SSL_CERT_DIR`, for example

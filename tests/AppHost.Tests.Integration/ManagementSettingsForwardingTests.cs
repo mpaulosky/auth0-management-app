@@ -9,6 +9,7 @@
 
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
+using Aspire.Hosting.Dotnet;
 using Aspire.Hosting.Testing;
 
 using Domain.Constants;
@@ -71,8 +72,8 @@ public class ManagementSettingsForwardingTests
 
 		// Building, without starting, gives the execution context the configuration builder resolves values with.
 		await using DistributedApplication application = await builder.BuildAsync(cancellationToken);
-		ProjectResource webApp = application.Services.GetRequiredService<DistributedApplicationModel>().Resources
-			.OfType<ProjectResource>()
+		DotnetProjectResource webApp = application.Services.GetRequiredService<DistributedApplicationModel>().Resources
+			.OfType<DotnetProjectResource>()
 			.Single(resource => resource.Name == ApplicationConstants.Website);
 		IExecutionConfigurationResult configuration = await ExecutionConfigurationBuilder.Create(webApp)
 			.WithEnvironmentVariablesConfig()

@@ -86,6 +86,9 @@ The repo uses pnpm (pinned by `packageManager` in `package.json`); npm is refuse
 from the pnpm packages: a local build runs `pnpm install --frozen-lockfile` itself when they're missing, and fails with
 an error naming `corepack enable pnpm` when pnpm is missing or won't run. CI installs them in `.github/ci/prepare.sh`.
 Run `pnpm install` after changing any `package.json`, and commit `pnpm-lock.yaml` with the change.
+Building the AppHost needs the Aspire CLI's bundle: it uses the `aspire` on `PATH`, or sets up the matching CLI with
+`dnx aspire.cli` when `dnx` (in the .NET SDK's folder) is on `PATH`, and fails with ASPIRE009 otherwise. CI puts the SDK
+folder on `PATH` in `.github/ci/expose-dnx.sh`.
 
 ```bash
 pnpm install                                          # the pnpm workspace: root tooling and src/UI's Tailwind CLI
@@ -97,7 +100,7 @@ dotnet build Auth0ManagementApp.slnx                  # quick build while iterat
 dotnet test --project tests/<Project>/<Project>.csproj  # one test project while iterating
 dotnet run --project src/UI                           # run the Blazor Web App
 aspire run                                            # run the AppHost over HTTPS: WebApp plus the Aspire dashboard
-dotnet run --project src/AppHost --launch-profile http  # the same without the Aspire CLI or a dev certificate
+dotnet run --project src/AppHost --launch-profile http  # the same without `aspire run` or a dev certificate
 pnpm --dir src/UI run watch:css                       # rebuild the CSS live while editing markup
 pnpm run check:sandcastle                             # type-check and test .sandcastle/
 pnpm run sandcastle:status                            # why each open Sandcastle PR is held, and the workflow's runs (read-only)
@@ -108,8 +111,8 @@ SANDCASTLE_LABEL=<label> pnpm run sandcastle          # work the issues labelled
 `scripts/gate.sh` is the definition of "ready to push": lint of the changed YAML, Markdown, workflows and shell
 scripts, the `gh` repository check (`.github/scripts/check_gh_repo.py`, which refuses a `gh` command in `.claude/skills/` or
 `scripts/` given neither `GH_REPO=mpaulosky/auth0-management-app` nor `--repo`), the local review check, the Copilot review
-sync check, then this repo's own checks in `.github/ci/gate-checks.sh` (Sandcastle's check through `.sandcastle/check.sh` and the test of
-`scripts/check-git-hooks.sh`, each when its files changed), then a Release build and each test
+sync check, then this repo's own checks in `.github/ci/gate-checks.sh` (Sandcastle's check through `.sandcastle/check.sh`, the test of
+`scripts/check-git-hooks.sh`, and the tests of `.github/ci/expose-dnx.sh` and `.github/ci/prepare.sh`, each when its files changed), then a Release build and each test
 project under `tests/`, run one by one.
 `scripts/gate.sh` is an Owned file of the CI Baseline (see `.claude/rules/baseline.md`), overwritten on every Apply,
 so a new repo-only check goes in `gate-checks.sh`. Don't use `dotnet test --solution` as the check: under Microsoft
