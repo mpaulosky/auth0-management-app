@@ -111,8 +111,8 @@ SANDCASTLE_LABEL=<label> pnpm run sandcastle          # work the issues labelled
 `scripts/gate.sh` is the definition of "ready to push": lint of the changed YAML, Markdown, workflows and shell
 scripts, the `gh` repository check (`.github/scripts/check_gh_repo.py`, which refuses a `gh` command in `.claude/skills/` or
 `scripts/` given neither `GH_REPO=mpaulosky/auth0-management-app` nor `--repo`), the local review check, the Copilot review
-sync check, then this repo's own checks in `.github/ci/gate-checks.sh` (Sandcastle's check through `.sandcastle/check.sh` and the test of
-`scripts/check-git-hooks.sh`, each when its files changed), then a Release build and each test
+sync check, then this repo's own checks in `.github/ci/gate-checks.sh` (Sandcastle's check through `.sandcastle/check.sh`, the test of
+`scripts/check-git-hooks.sh`, and the tests of `.github/ci/expose-dnx.sh` and `.github/ci/prepare.sh`, each when its files changed), then a Release build and each test
 project under `tests/`, run one by one.
 `scripts/gate.sh` is an Owned file of the CI Baseline (see `.claude/rules/baseline.md`), overwritten on every Apply,
 so a new repo-only check goes in `gate-checks.sh`. Don't use `dotnet test --solution` as the check: under Microsoft

@@ -73,7 +73,7 @@ public partial class CentralPackageManagementTests
 		// Assert
 		sdkMatch.Success.Should().BeTrue("AppHost.csproj names its SDK in the Project element");
 		sdkMatch.Groups[1].Value.Should().Be("Microsoft.NET.Sdk",
-			"Aspire 13.x's Aspire.AppHost.Sdk is obsolete from Aspire 17 (ASPIRE012); the AppHost is a plain SDK project that references Aspire.Hosting.AppHost and Aspire.Hosting.Dotnet");
+			"Aspire 13.x's Aspire.AppHost.Sdk is obsolete from Aspire 17; the AppHost is a plain SDK project that references Aspire.Hosting.AppHost and Aspire.Hosting.Dotnet");
 	}
 
 	[Fact]

@@ -29,8 +29,10 @@ setup_pnpm() {
   pnpm install --frozen-lockfile
 }
 
-# Every job builds the AppHost, whose build sets up the Aspire CLI bundle with
-# dnx (see expose-dnx.sh).
+# The build job and the test jobs whose project references the AppHost build
+# it, and its build sets up the Aspire CLI bundle with dnx (see expose-dnx.sh).
+# Every job runs this, which changes nothing where dnx is already on PATH, so
+# a new test project that starts the AppHost needs no change here.
 expose_dnx() {
   bash "$(dirname "${BASH_SOURCE[0]}")/expose-dnx.sh"
 }
