@@ -62,7 +62,7 @@ check "the folder of a symlinked dotnet goes on PATH when DOTNET_ROOT is unset" 
   -- PATH="$WORK/bin:$base"
 
 tool "$WORK/runtime-only" dotnet
-check "a DOTNET_ROOT without dnx is skipped, and the folder of the dotnet on PATH is used" 0 "$WORK/sdk" "" \
+check "the folder of the dotnet on PATH is used even when DOTNET_ROOT names a runtime-only install" 0 "$WORK/sdk" "" \
   -- PATH="$WORK/bin:$base" DOTNET_ROOT="$WORK/runtime-only"
 
 tool "$WORK/other-sdk" dotnet
