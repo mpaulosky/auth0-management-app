@@ -9,6 +9,7 @@
 
 using Aspire.Hosting;
 using Aspire.Hosting.ApplicationModel;
+using Aspire.Hosting.Dotnet;
 using Aspire.Hosting.Testing;
 
 using Domain.Constants;
@@ -30,7 +31,7 @@ public class LaunchProfileTests
 
 		// Act
 		IEnumerable<string> schemes = builder.Resources
-			.OfType<ProjectResource>()
+			.OfType<DotnetProjectResource>()
 			.Single(resource => resource.Name == ApplicationConstants.Website)
 			.Annotations.OfType<EndpointAnnotation>()
 			.Select(endpoint => endpoint.UriScheme);

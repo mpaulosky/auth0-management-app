@@ -1,17 +1,16 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
-		<!-- ASPIRE010 warns that the AppHost restores the dashboard and DCP packages instead of using the Aspire CLI
-		     bundle (AspireUseCliBundle=false). Those packages are all it needs, so `dotnet run` and the tests work
-		     without the Aspire CLI installed. -->
-		<NoWarn>$(NoWarn);ASPIRE010</NoWarn>
+		<!-- The build needs the Aspire CLI bundle (the dashboard and DCP): it uses the `aspire` CLI on PATH, or sets the
+		     matching one up with `dnx aspire.cli` when `dnx` is on PATH. -->
 		<!-- The same ID as UI's, so the AppHost's Auth0 parameters read the Auth0:* user secrets UI already uses. -->
 		<UserSecretsId>786426a9-2984-4860-8484-790023527e28</UserSecretsId>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Aspire.Hosting.AppHost" />
+		<PackageReference Include="Aspire.Hosting.Dotnet" />
 	</ItemGroup>
 
 	<ItemGroup>
