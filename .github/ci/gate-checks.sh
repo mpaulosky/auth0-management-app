@@ -39,3 +39,12 @@ if changed scripts/check-git-hooks.sh scripts/tests/check-git-hooks.test.sh .cla
 else
   echo -e "${GREEN}✅ No git hooks SessionStart check changes to test.${RESET}"
 fi
+
+# expose-dnx.sh, which prepare.sh runs in CI so the AppHost's build finds the
+# Aspire CLI bundle: its tests, when it or they changed.
+if changed .github/ci/expose-dnx.sh .github/ci/tests/expose-dnx.test.sh; then
+  echo -e "${CYAN}🔁 expose-dnx.sh tests...${RESET}"
+  bash .github/ci/tests/expose-dnx.test.sh
+else
+  echo -e "${GREEN}✅ No expose-dnx.sh changes to test.${RESET}"
+fi

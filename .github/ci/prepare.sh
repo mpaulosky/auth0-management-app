@@ -29,8 +29,14 @@ setup_pnpm() {
   pnpm install --frozen-lockfile
 }
 
+# Every job builds the AppHost, whose build sets up the Aspire CLI bundle with
+# dnx (see expose-dnx.sh).
+expose_dnx() {
+  bash "$(dirname "${BASH_SOURCE[0]}")/expose-dnx.sh"
+}
+
 case "$job" in
-  build) setup_pnpm ;;
-  test) : "$test_name"; setup_pnpm ;;
+  build) setup_pnpm; expose_dnx ;;
+  test) : "$test_name"; setup_pnpm; expose_dnx ;;
   *) echo "prepare.sh: unknown job '$job'" >&2; exit 2 ;;
 esac
