@@ -14,27 +14,31 @@ fi
 
 # usable <folder>: true for an absolute, single-line folder outside the checkout that holds an executable dnx. A
 # folder put on PATH comes first for every later step, so a relative one, one that would split into several GITHUB_PATH
-# lines, or one inside the checkout (whose dnx the change under test could supply) is never used.
+# lines or several PATH entries (a newline, a carriage return or a colon), or one inside the checkout (whose dnx the
+# change under test could supply) is never used.
 usable() {
   local folder="$1" workspace="${GITHUB_WORKSPACE:-$PWD}"
-  [[ "$folder" == /* && "$folder" != *$'\n'* && "$folder" != *$'\r'* ]] || return 1
+  [[ "$folder" == /* && "$folder" != *$'\n'* && "$folder" != *$'\r'* && "$folder" != *:* ]] || return 1
   [[ -x "$folder/dnx" ]] || return 1
   folder="$(cd "$folder" && pwd -P)"
   workspace="$(cd "$workspace" 2>/dev/null && pwd -P || printf '%s' "$workspace")"
   [[ "$folder" != "$workspace" && "$folder" != "$workspace"/* ]]
 }
 
-# DOTNET_ROOT first, then the folder of the dotnet on PATH: a DOTNET_ROOT can name a runtime-only or stale install.
+# The folder of the dotnet on PATH first, then DOTNET_ROOT. The folder chosen comes first on PATH for the later steps,
+# so its own dotnet shadows the one they ran before: the dotnet on PATH's folder keeps that dotnet, while a DOTNET_ROOT
+# can name another install, or a runtime-only one with no dnx.
 candidates=()
-if [[ -n "${DOTNET_ROOT:-}" ]]; then
-  candidates+=("$DOTNET_ROOT")
-fi
 if command -v dotnet >/dev/null; then
   candidates+=("$(dirname "$(readlink -f "$(command -v dotnet)")")")
 fi
+if [[ -n "${DOTNET_ROOT:-}" ]]; then
+  candidates+=("$DOTNET_ROOT")
+fi
 
 root=""
-for candidate in "${candidates[@]}"; do
+# The guarded expansion keeps an empty list from failing under set -u in bash before 4.4, such as macOS's /bin/bash.
+for candidate in ${candidates[@]+"${candidates[@]}"}; do
   if usable "$candidate"; then
     root="$(cd "$candidate" && pwd -P)"
     break
