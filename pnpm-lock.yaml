@@ -16,14 +16,14 @@ importers:
         version: 4.6.7
     devDependencies:
       '@ai-hero/sandcastle':
-        specifier: ^0.14.0
-        version: 0.14.0
+        specifier: ^0.14.1
+        version: 0.14.1
       '@standard-schema/spec':
         specifier: ^1.1.0
         version: 1.1.0
       '@types/node':
-        specifier: ^26.6.6
-        version: 26.6.6
+        specifier: ^26.6.11
+        version: 26.6.11
       markdownlint-cli2:
         specifier: ^0.24.2
         version: 0.24.2
@@ -42,8 +42,8 @@ importers:
 
 packages:
 
-  '@ai-hero/sandcastle@0.14.0':
-    resolution: {integrity: sha512-s9B/23nPWL6y2sZkVxksqTge0MqGWr2HtjneGDf/V1npReiqDRlUJUvQ4+7K0oWORLqgHU5wLK0pfukg+UqTqQ==}
+  '@ai-hero/sandcastle@0.14.1':
+    resolution: {integrity: sha512-csoQifVKr5W31+fQ+j+PTfhp0RAYP17GEh0Tl6MtDqp5cB4iZ8FJx6Fxys/UYpW+5oIdjEs99BlzdF6K2A/ekQ==}
     hasBin: true
     peerDependencies:
       '@daytona/sdk': '>=0.164.0 <1.0.0'
@@ -445,8 +445,8 @@ packages:
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
 
-  '@types/node@26.6.6':
-    resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@types/unist@2.0.11':
     resolution: {integrity: sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA==}
@@ -1010,9 +1010,10 @@ packages:
 
 snapshots:
 
-  '@ai-hero/sandcastle@0.14.0':
+  '@ai-hero/sandcastle@0.14.1':
     dependencies:
       '@clack/prompts': 1.8.1
+      '@standard-schema/spec': 1.1.0
 
   '@clack/core@1.5.1':
     dependencies:
@@ -1274,7 +1275,7 @@ snapshots:
 
   '@types/ms@2.1.0': {}
 
-  '@types/node@26.6.6':
+  '@types/node@26.6.11':
     dependencies:
       undici-types: 8.9.0
 
